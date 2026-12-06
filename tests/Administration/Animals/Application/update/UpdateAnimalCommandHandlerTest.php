@@ -23,6 +23,7 @@ use AnimalSociety\Tests\Administration\Animals\AnimalsModuleUnitTestCase;
 use AnimalSociety\Tests\Administration\Animals\AnimalSpecies\Domain\AnimalSpeciesMother;
 use AnimalSociety\Tests\Administration\Animals\Domain\AnimalIdMother;
 use AnimalSociety\Tests\Administration\Animals\Domain\AnimalMother;
+use AnimalSociety\Tests\Administration\Associations\Domain\AssociationIdMother;
 use AnimalSociety\Tests\Administration\Associations\Domain\AssociationMother;
 use AnimalSociety\Tests\CreatesApplication;
 use Mockery\MockInterface;
@@ -145,6 +146,7 @@ final class UpdateAnimalCommandHandlerTest extends AnimalsModuleUnitTestCase
 
         $command = UpdateAnimalCommandMother::create(
             id: $animal->animalId()->value(),
+            associationId: $animal->animalAssociationId()->value(),
             name: $animal->animalName()->value(),
             speciesId: $animal->animalSpeciesId()->value(),
             raceId: $animal->animalRaceId()->value(),
@@ -155,7 +157,7 @@ final class UpdateAnimalCommandHandlerTest extends AnimalsModuleUnitTestCase
             photoExtension: null,
         );
 
-        $this->shouldFindById($animal->animalId(), $animal);
+        $this->shouldNotFindById($animal->animalId());
 
         $this->expectException(AnimalNotFoundException::class);
 
@@ -168,7 +170,7 @@ final class UpdateAnimalCommandHandlerTest extends AnimalsModuleUnitTestCase
 
         $command = UpdateAnimalCommandMother::create(
             id: $animal->animalId()->value(),
-            associationId: $animal->animalAssociationId()->value(),
+            associationId: AssociationIdMother::create()->value(),
             name: $animal->animalName()->value(),
             speciesId: $animal->animalSpeciesId()->value(),
             raceId: $animal->animalRaceId()->value(),
@@ -179,7 +181,9 @@ final class UpdateAnimalCommandHandlerTest extends AnimalsModuleUnitTestCase
             photoExtension: null,
         );
 
-        $this->shouldNotFindByid($animal->animalId());
+        $this->shouldFindById($animal->animalId(), $animal);
+        $this->repository()->shouldNotReceive('updateAnimal');
+        $this->storage->shouldNotReceive('update');
 
         $this->expectException(AnimalNotFoundException::class);
 

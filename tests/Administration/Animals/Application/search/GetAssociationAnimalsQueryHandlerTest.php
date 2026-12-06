@@ -35,8 +35,8 @@ final class GetAssociationAnimalsQueryHandlerTest extends AnimalsModuleUnitTestC
 
     public function testItShouldGetAssociationAnimals(): void
     {
-        $query = GetAssociationAnimalsQueryMother::create();
         $association = AssociationMother::create();
+        $query = GetAssociationAnimalsQueryMother::create($association->id());
         $animalSpecies = AnimalSpeciesMother::create();
         $animalRace = AnimalRaceMother::create(
             speciesId: $animalSpecies->animalSpeciesId()

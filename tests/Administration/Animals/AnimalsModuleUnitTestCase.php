@@ -41,7 +41,7 @@ abstract class AnimalsModuleUnitTestCase extends UnitTestCase
             ->andReturn($animal);
     }
 
-    protected function shouldNotFindByid(AnimalId $id): void
+    protected function shouldNotFindById(AnimalId $id): void
     {
         $this->repository()
             ->shouldReceive('findById')
@@ -80,7 +80,9 @@ abstract class AnimalsModuleUnitTestCase extends UnitTestCase
     {
         $this->repository()
             ->shouldReceive('matchingByCriteria')
-            ->withAnyArgs()
+            ->with([
+                'association_id' => $animal->animalAssociationId()->value(),
+            ])
             ->once()
             ->andReturn(
                 [$animal]
