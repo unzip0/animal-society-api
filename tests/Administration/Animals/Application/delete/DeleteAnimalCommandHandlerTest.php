@@ -91,6 +91,8 @@ final class DeleteAnimalCommandHandlerTest extends AnimalsModuleUnitTestCase
         );
 
         $this->shouldFindById($animal->animalId(), $animal);
+        $this->repository()->shouldNotReceive('delete');
+        $this->storage->shouldNotReceive('delete');
 
         $this->expectException(AnimalNotFoundException::class);
 
